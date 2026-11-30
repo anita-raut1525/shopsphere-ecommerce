@@ -4,40 +4,46 @@ services:
     container_name: shopsphere-mysql
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: Root@12345 
       MYSQL_DATABASE: shopsphere
-      MYSQL_USER: shopsphere_app
-      MYSQL_PASSWORD: ShopSphereApp@2026
+      MYSQL_USER: shopuser
+      MYSQL_PASSWORD: Shop@12345 
     ports:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     networks:
       - shopsphere-network
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
   backend:
     build:
       context: ./backend
-    image: shopsphere-backend:v1.0
+    image: shopsphere-backend:v1
     container_name: shopsphere-backend
     restart: always
     environment:
       MYSQL_HOST: shopsphere-mysql
       MYSQL_PORT: 3306
       MYSQL_DATABASE: shopsphere
-      MYSQL_USER: shopsphere_app
-      MYSQL_PASSWORD: ShopSphereApp@2026
+      MYSQL_USER: shopuser
+      MYSQL_PASSWORD: Shop@12345
     ports:
       - "8081:8081"
     depends_on:
-      - mysql
+      mysql:
+       condition: service_healthy
     networks:
       - shopsphere-network
 
   frontend:
     build:
       context: ./frontend
-    image: shopsphere-frontend:v1.0
+    image: shopsphere-frontend:v1
     container_name: shopsphere-frontend
     restart: always
     ports:
