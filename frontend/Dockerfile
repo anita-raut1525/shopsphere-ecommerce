@@ -10,7 +10,9 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm ci 
+# Install dependencies (RUN npm install)
+
+RUN npm ci  
 
 COPY . .
 
@@ -28,3 +30,4 @@ COPY --from=builder /app/public ./public
 EXPOSE 3000
 
 CMD ["node", "server.js"]
+
