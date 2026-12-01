@@ -13,7 +13,7 @@ COPY pom.xml ./
 
 # install dependencies to cache them in a layer
 
-Run mvn dependency:go-offline
+RUN mvn dependency:go-offline
 
 # Copy the source code to the working directory
 COPY src ./src

@@ -63,25 +63,7 @@ pipeline {
         }
 
 
-        // ==========================================
-        // 3. Clean Old Application Containers
-        // ==========================================
-
-        stage('Clean Old Deployment') {
-            steps {
-                sh '''
-                    echo "===== Removing Old Application Containers ====="
-
-                    docker rm -f ${BACKEND_CONTAINER} 2>/dev/null || true
-                    docker rm -f ${FRONTEND_CONTAINER} 2>/dev/null || true
-                    docker rm -f ${MYSQL_CONTAINER} 2>/dev/null || true
-
-                    echo "Old application containers removed."
-                '''
-            }
-        }
-
-
+       
         // ==========================================
         // 4. Docker Build
         // ==========================================
@@ -177,6 +159,25 @@ pipeline {
                 '''
             }
         }
+
+ // ==========================================
+        // 3. Clean Old Application Containers
+        // ==========================================
+
+        stage('Clean Old Deployment') {
+            steps {
+                sh '''
+                    echo "===== Removing Old Application Containers ====="
+
+                    docker rm -f ${BACKEND_CONTAINER} 2>/dev/null || true
+                    docker rm -f ${FRONTEND_CONTAINER} 2>/dev/null || true
+                    docker rm -f ${MYSQL_CONTAINER} 2>/dev/null || true
+
+                    echo "Old application containers removed."
+                '''
+            }
+        }
+
 
 
         // ==========================================
