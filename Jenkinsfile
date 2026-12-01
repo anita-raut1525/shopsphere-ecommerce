@@ -65,7 +65,7 @@ pipeline {
 
        
         // ==========================================
-        // 4. Docker Build
+        // 3. Docker Build
         // ==========================================
 
         stage('Docker Build') {
@@ -89,7 +89,7 @@ pipeline {
 
 
         // ==========================================
-        // 5. Docker Hub Login - ONE TIME
+        // 4. Docker Hub Login - ONE TIME
         // ==========================================
 
         stage('Docker Hub Login') {
@@ -116,7 +116,7 @@ pipeline {
 
 
         // ==========================================
-        // 6. Tag Images
+        // 5. Tag Images
         // ==========================================
 
         stage('Tag Images') {
@@ -140,7 +140,7 @@ pipeline {
 
 
         // ==========================================
-        // 7. Push Images to Docker Hub
+        // 6. Push Images to Docker Hub
         // ==========================================
 
         stage('Push Images to Docker Hub') {
@@ -160,8 +160,8 @@ pipeline {
             }
         }
 
- // ==========================================
-        // 3. Clean Old Application Containers
+        // ==========================================
+        // 7. Clean Old Application Containers
         // ==========================================
 
         stage('Clean Old Deployment') {
